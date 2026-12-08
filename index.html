@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cricket Shorts Storyboards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful pitch board, clear enough to review fast
+   IDEA: a comic-book issue: each story is a numbered "episode" page
+   PICTURE: the storyboard itself, large, at the top of each episode
+   COLOUR and TYPE: black ground, near-black cards, green and red accents; plain bold sans titles, Nunito Sans text
+   LAYOUT: text-only story menu on the left, episodes on the right, comments under each image */
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#161618;--ink:#f2f1ee;--mute:#a9a8a3;--line:#2a2a2e;--green:#22a06b;--red:#ff5a68;--win:#4fd39b;--lose:#ff7b86;--hover:#1f1f23;--soft:#111113}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Nunito Sans",system-ui,sans-serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+button,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,40px) max(5vw,16px) 20px;border-bottom:1px solid #3a3a3f}
+.top h1{font-size:clamp(30px,4.5vw,44px);font-weight:400;color:#c1a48a}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.side{position:sticky;top:16px;padding-top:clamp(20px,4vw,40px)}
+.side nav{display:grid;gap:2px}
+.side a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:400;font-size:15px;line-height:1.3}
+.side a:hover{background:var(--hover)}
+.side a.on,.side a:active{color:#c1a48a;background:var(--hover)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.burger{display:none;flex:none;width:44px;height:44px;place-items:center;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.scrim{display:none}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);padding-top:12px;padding-bottom:12px}
+.burger{display:grid}
+.side{position:fixed;inset:0 0 0 auto;z-index:30;width:min(300px,85vw);padding:20px 12px;background:var(--card);border-left:1px solid var(--line);overflow-y:auto;transform:translateX(100%);transition:transform .2s;visibility:hidden}
+.side.open{transform:none;visibility:visible}
+.scrim{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.6)}.scrim.on{display:block}}
+</style>
+<header class="top"><h1>Cricket Mini Games Ideas</h1><button class="burger" type="button" aria-label="Open story menu" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+<div class="wrap">
+<div class="scrim" id="scrim"></div>
+<aside class="side" id="side"><nav aria-label="Stories">
+<a href="#story-a">A - Frying Pan Auntie</a>
+<a href="#story-b">B - Rickshaw Chase</a>
+<a href="#story-c">C - The Lungi Catch</a>
+<a href="#story-d">D - Kabaddi Wall</a>
+<a href="#story-e">E - Sleeping Grandpa</a>
+<a href="#story-f">F - Chilli Strongman</a>
+<a href="#story-g">G - Beehive Escape</a>
+<a href="#story-h">H - The Whole Family Bats</a>
+</nav></aside>
+
+
+<style>
+main{padding:clamp(20px,4vw,40px) 0 64px;display:grid;gap:clamp(28px,4vw,48px)}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.ep-h{display:flex;align-items:center;gap:14px;padding:18px clamp(16px,3vw,28px);flex-wrap:wrap}
+.ep-h h2{font-size:clamp(24px,3vw,30px);font-weight:500;color:#c1a48a;flex:1 1 220px}
+.who{font-size:14px;color:var(--mute);font-weight:700}
+.pic{display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.notes{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px clamp(16px,3vw,28px);border-bottom:1px solid var(--line)}
+.row span{font-weight:800;font-size:14px;padding-top:2px}
+.row p{margin:0;max-width:72ch}
+.r-set span{color:var(--mute)}.r-win span{color:var(--win)}.r-lose span{color:var(--lose)}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+</style>
+<main>
+
+<article class="ep" id="story-a" data-s="a">
+<div class="ep-h"><h2>A - Frying Pan Auntie</h2><span class="who">Hero: the batter</span></div>
+<button class="pic" type="button" aria-label="Enlarge storyboard A"><img src="img/a.jpg" alt="Storyboard A: an auntie with a frying pan tries to catch a street cricket ball" loading="lazy" width="1536" height="1024"></button>
+<div class="notes">
+<div class="row r-set"><span>Story</span><p>In a Dhaka lane at dusk, the batter smashes the ball high toward a house. The auntie who lives there rushes out armed with nothing but a frying pan, holds it over her head and shuffles left and right under the falling ball while the neighbours hold their breath.</p></div>
+<div class="row r-win"><span>Win</span><p>She dives and misses. The ball flies past her and smashes her own window. She freezes mid-dive, slowly turns to look, and her face goes purple while the batter and his friends jump around hugging.</p></div>
+<div class="row r-lose"><span>Lose</span><p>CLANG! The ball lands right in the pan and the umpire gives the batter out. She lifts the pan above her head like a trophy as the balconies applaud, and the batter drops to his knees.</p></div>
+</div>
+<div class="cm" data-s="a"></div>
+</article>
+
+<article class="ep" id="story-b" data-s="b">
+<div class="ep-h"><h2>B - Rickshaw Chase</h2><span class="who">Hero: the fielder</span></div>
+<button class="pic" type="button" aria-label="Enlarge storyboard B"><img src="img/b.jpg" alt="Storyboard B: a fielder chases the ball on a painted cycle rickshaw" loading="lazy" width="1536" height="1024"></button>
+<div class="notes">
+<div class="row r-set"><span>Story</span><p>The batter hits the ball miles away. Knowing he can never run that far, the fielder jumps onto a painted cycle rickshaw and points at the sky. The rickshaw puller pedals flat out through the lane, swerving round a goat, a fruit stall and a washing line, while the fielder stands on the seat with his arms up.</p></div>
+<div class="row r-win"><span>Win</span><p>The rickshaw drifts to a stop right under the ball, the fielder dives off the seat and takes a clean catch, and he and the puller high-five as the crowd cheers.</p></div>
+<div class="row r-lose"><span>Lose</span><p>The rickshaw gets stuck in a slow herd of goats crossing the road. The ball sails over the fielder's head and rolls away. He slumps on the seat, and the puller silently holds out his hand for the fare.</p></div>
+</div>
+<div class="cm" data-s="b"></div>
+</article>
+
+<article class="ep" id="story-c" data-s="c">
+<div class="ep-h"><h2>C - The Lungi Catch</h2><span class="who">Hero: the fielder</span></div>
+<button class="pic" type="button" aria-label="Enlarge storyboard C"><img src="img/c.jpg" alt="Storyboard C: a fielder in a lungi tries to take a catch while the lungi slips" loading="lazy" width="1536" height="1024"></button>
+<div class="notes">
+<div class="row r-set"><span>Story</span><p>The batter launches a long, high shot. A fielder wearing a checked lungi sprints to get under it, but the knot at his waist starts to slip. As the ball gets closer his hands dart between the ball and his waist, and the whole crowd turns their heads to follow.</p></div>
+<div class="row r-win"><span>Win</span><p>He grips the lungi tight with one hand and snatches the ball one-handed with the other. Caught! He does a victory lap still holding the lungi up with one hand and the ball high in the other, and the crowd rises to cheer.</p></div>
+<div class="row r-lose"><span>Lose</span><p>He reaches up with both hands and the lungi drops to his ankles, revealing yellow duck-print shorts. He looks down in shock just as the ball bonks him on the head and bounces over the boundary. The villagers are in fits of laughter, phones out.</p></div>
+</div>
+<div class="cm" data-s="c"></div>
+</article>
+
+<article class="ep" id="story-d" data-s="d">
+<div class="ep-h"><h2>D - Kabaddi Wall</h2><span class="who">Hero: the batter</span></div>
+<button class="pic" type="button" aria-label="Enlarge storyboard D"><img src="img/d.jpg" alt="Storyboard D: a kabaddi human chain blocks the batter between the wickets" loading="lazy" width="1536" height="1024"></button>
+<div class="notes">
+<div class="row r-set"><span>Story</span><p>The fielding side links arms into a kabaddi-style human wall between the two sets of stumps, chanting "kabaddi kabaddi" with puffed cheeks. The batter hits the ball and has to get through the wall to complete his run.</p></div>
+<div class="row r-win"><span>Win</span><p>He makes a spectacular kabaddi leap over the wall and stretches his bat into the crease. Behind him the whole kabaddi team collapses into a heap, sobbing dramatically, one wiping his eyes with his headscarf.</p></div>
+<div class="row r-lose"><span>Lose</span><p>The wall swallows him, and his own teammates get so excited they pile on too, until only his bat sticks out of the heap. The scoreboard flips to read KABADDI 1 : CRICKET 0.</p></div>
+</div>
+<div class="cm" data-s="d"></div>
+</article>
+
+<article class="ep" id="story-e" data-s="e">
+<div class="ep-h"><h2>E - Sleeping Grandpa</h2><span class="who">Hero: the batter</span></div>
+<button class="pic" type="button" aria-label="Enlarge storyboard E"><img src="img/e.jpg" alt="Storyboard E: a ball flies toward a grandfather napping on a balcony" loading="lazy" width="1536" height="1024"></button>
+<div class="notes">
+<div class="row r-set"><span>Story</span><p>Grandpa is napping in a cane chair on a first-floor balcony, a newspaper over his face, snoring loudly. Down in the lane the batter swings hard and the ball flies straight at the balcony. Every kid in the lane freezes.</p></div>
+<div class="row r-win"><span>Win</span><p>The ball skims his face, blows the newspaper away and sails over the rooftops for six. The kids leap and cheer, and Grandpa just rolls over and keeps snoring.</p></div>
+<div class="row r-lose"><span>Lose</span><p>His eyes snap open, furious that his nap has been ruined: eyebrows up, beard bristling, steam rising. He springs up and snatches the ball one-handed without looking, glaring down at the lane. The umpire nervously gives it out and the kids tiptoe away.</p></div>
+</div>
+<div class="cm" data-s="e"></div>
+</article>
+
+<article class="ep" id="story-f" data-s="f">
+<div class="ep-h"><h2>F - Chilli Strongman</h2><span class="who">Hero: the batter</span></div>
+<button class="pic" type="button" aria-label="Enlarge storyboard F"><img src="img/f.jpg" alt="Storyboard F: a skinny batter eats a fiery chilli and turns into a strongman" loading="lazy" width="1536" height="1024"></button>
+<div class="notes">
+<div class="row r-set"><span>Story</span><p>Last ball of the match. The batter is as thin as a bamboo stick and can barely lift his bat. A jhalmuri street vendor slips him a fiery red chilli. One bite: his face turns red, steam blasts from his ears, his muscles balloon and his shirt tears, and the bat looks like a toothpick in his hands. The terrified bowler delivers anyway.</p></div>
+<div class="row r-win"><span>Win</span><p>He smashes the ball like a rocket trailing flames, over the block and out past the city skyline. The crowd roars, and a long queue forms at the vendor's cart as he holds up a string of chillies.</p></div>
+<div class="row r-lose"><span>Lose</span><p>The ball flies over the boundary but a spectator outside the rope catches it and the umpire raises his finger. The batter doesn't even notice: the chilli has hit him hard, and he's tipping a whole clay pot of water into his mouth, tears streaming, flames still coming out.</p></div>
+</div>
+<div class="cm" data-s="f"></div>
+</article>
+
+<article class="ep" id="story-g" data-s="g">
+<div class="ep-h"><h2>G - Beehive Escape</h2><span class="who">Hero: the batter</span></div>
+<button class="pic" type="button" aria-label="Enlarge storyboard G"><img src="img/g.jpg" alt="Storyboard G: a cricket ball hits a beehive and a cartoon bee swarm appears" loading="lazy" width="1536" height="1024"></button>
+<div class="notes">
+<div class="row r-set"><span>Story</span><p>A big tree by the boundary holds a huge beehive. The batter's shot hits it square on. The bees pour out and form one giant buzzing cloud with angry eyes, and for one second it hangs there while everyone on the field freezes.</p></div>
+<div class="row r-win"><span>Win</span><p>The swarm goes after the fielders. They scatter, one diving into a water bucket, one hiding in a kit bag, one climbing the sight screen, while the batter calmly jogs between the wickets on his own. The scoreboard ticks up to +12.</p></div>
+<div class="row r-lose"><span>Lose</span><p>The swarm goes after the batter. He drops his bat and bolts the wrong way off the field. The fielders stroll back and gently knock over the stumps: run out.</p></div>
+</div>
+<div class="cm" data-s="g"></div>
+</article>
+
+<article class="ep" id="story-h" data-s="h">
+<div class="ep-h"><h2>H - The Whole Family Bats</h2><span class="who">Hero: the batting family</span></div>
+<button class="pic" type="button" aria-label="Enlarge storyboard H"><img src="img/h.jpg" alt="Storyboard H: a whole family with household items lines up in front of the stumps" loading="lazy" width="1536" height="1024"></button>
+<div class="notes">
+<div class="row r-set"><span>Story</span><p>Instead of one batter, the whole family lines up in front of the stumps: Dad with a frying pan, Mum with a rolling pin, Grandma with a broom, Grandpa with his walking stick, little sister with a pillow, and a goat on the end. The bowler stares at this wall of family, takes a deep breath and bowls.</p></div>
+<div class="row r-win"><span>Win</span><p>The ball pinballs off Grandma's broom, Dad's frying pan and Mum's rolling pin, then Grandpa hooks it like a golf shot right out of the lane. The whole family, goat included, dances in a circle.</p></div>
+<div class="row r-lose"><span>Lose</span><p>They all swing at once and wallop each other, toppling like dominoes into one big heap. The ball rolls past and gently taps the stumps, and the goat climbs to the top of the pile with a stump in its mouth.</p></div>
+</div>
+<div class="cm" data-s="h"></div>
+</article>
+
+</main>
+</div>
+
+<style>
+.cm{padding:18px clamp(16px,3vw,28px) 22px;background:var(--soft)}
+.cm h3{margin:0 0 10px;font-size:15px;font-weight:800}
+.cm ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.cm li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 10px}
+.cm li img{width:32px;height:32px;border-radius:50%;grid-row:span 2}
+.meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:13px;color:var(--mute)}
+.meta b{color:var(--ink);font-size:14px}
+.meta button{margin-left:auto;border:0;background:none;color:var(--lose);font-size:13px;font-weight:700;min-height:32px;padding:0 4px}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.empty,.msg{font-size:14px;color:var(--mute);margin:0 0 12px}
+.form{display:grid;gap:8px}
+.form textarea{width:100%;min-height:76px;resize:vertical;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.form .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.form input{width:100%;max-width:320px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.form button{min-height:44px;padding:8px 20px;border-radius:10px;border:0;background:var(--green);color:#fff;font-weight:800}
+.form button:disabled{opacity:.5;cursor:default}
+.form small{color:var(--mute);font-size:13px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);display:none;place-items:center;padding:16px;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 48px;color:var(--mute);font-size:14px}
+</style>
+<div class="lb" id="lb" role="dialog" aria-label="Storyboard enlarged"><img alt=""></div>
+<div class="toast" id="toast" role="status"></div>
+<footer>Anyone with this link can read and post comments. No sign-in needed.</footer>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const toastEl = $("#toast");
+let toastT;
+function toast(t){ toastEl.textContent = t; toastEl.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("on"), 1800); }
+
+/* lightbox */
+const lb = $("#lb"), lbImg = $("img", lb);
+$$(".pic").forEach(b => b.addEventListener("click", () => { const i = $("img", b); lbImg.src = i.src; lbImg.alt = i.alt; lb.classList.add("on"); }));
+lb.addEventListener("click", () => lb.classList.remove("on"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+
+function goHash(){ const h = location.hash.slice(1); const el = h && document.getElementById(h); if (el) el.scrollIntoView(); }
+window.addEventListener("hashchange", goHash);
+setTimeout(goHash, 50);
+const navLinks = $$(".side a");
+const eps = $$(".ep");
+let lockUntil = 0, rafId = 0;
+function setActive(id){ navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id)); }
+function spy(){ rafId = 0; if (Date.now() < lockUntil) return;
+  const line = Math.min(innerHeight * 0.3, 240); let cur = eps[0];
+  for (const el of eps) { if (el.getBoundingClientRect().top - line <= 0) cur = el; else break; }
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = eps[eps.length - 1];
+  setActive(cur.id); }
+addEventListener("scroll", () => { if (!rafId) rafId = requestAnimationFrame(spy); }, { passive: true });
+addEventListener("resize", spy);
+navLinks.forEach(a => a.addEventListener("click", () => { setActive(a.getAttribute("href").slice(1)); lockUntil = Date.now() + 900; }));
+spy();
+
+
+/* mobile hamburger menu */
+const burger = $(".burger"), side = $("#side"), scrim = $("#scrim");
+function menu(open){ side.classList.toggle("open", open); scrim.classList.toggle("on", open); burger.setAttribute("aria-expanded", open ? "true" : "false"); burger.setAttribute("aria-label", open ? "Close story menu" : "Open story menu"); }
+burger.addEventListener("click", () => menu(!side.classList.contains("open")));
+scrim.addEventListener("click", () => menu(false));
+$$(".side a").forEach(a => a.addEventListener("click", () => menu(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
+/* ===== Comments (stored in your Google Sheet) =====
+   Paste your Apps Script Web App URL between the quotes below. */
+const API_URL = "AKfycby0vZIh9-Qv373J8c8LLeHIL1qVnXg78iKb3YsdhLQW";
+
+const boxes = {};
+$$(".cm").forEach(c => {
+  const s = c.dataset.s;
+  c.innerHTML = '<h3>Comments</h3><p class="msg">Loading comments…</p><ol></ol>' +
+    '<form class="form">' +
+    '<input type="text" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="name">' +
+    '<textarea maxlength="1000" placeholder="Write your comment on this story…" aria-label="Your comment"></textarea>' +
+    '<div class="bar"><button type="submit">Post comment</button><small></small></div></form>';
+  boxes[s] = { msg: $(".msg", c), list: $("ol", c), name: $("input", c), ta: $("textarea", c), btn: $("button[type=submit]", c), note: $("small", c), form: $("form", c) };
+});
+let savedName = "";
+try { savedName = localStorage.getItem("cm-name") || ""; } catch (e) {}
+Object.values(boxes).forEach(b => { b.name.value = savedName; });
+
+const ready = API_URL && !API_URL.startsWith("PASTE_");
+const fmt = ms => { try { return new Date(ms).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
+function setMsg(t){ Object.values(boxes).forEach(b => { b.msg.hidden = !t; b.msg.textContent = t; }); }
+
+function render(items){
+  const by = {};
+  for (const it of items) { if (it && boxes[it.s]) (by[it.s] = by[it.s] || []).push(it); }
+  for (const s in boxes) {
+    const b = boxes[s], arr = (by[s] || []).sort((x, y) => (x.at || 0) - (y.at || 0));
+    b.list.textContent = "";
+    if (!arr.length) { b.msg.hidden = false; b.msg.textContent = "No comments yet. Be the first."; continue; }
+    b.msg.hidden = true;
+    for (const it of arr) {
+      const li = document.createElement("li");
+      li.style.gridTemplateColumns = "minmax(0,1fr)";
+      const meta = document.createElement("div"); meta.className = "meta";
+      const nm = document.createElement("b"); nm.textContent = String(it.name || "Anonymous");
+      const tm = document.createElement("span"); tm.textContent = fmt(it.at);
+      meta.append(nm, tm);
+      const tx = document.createElement("div"); tx.className = "txt"; tx.textContent = String(it.t || "");
+      li.append(meta, tx);
+      b.list.append(li);
+    }
+  }
+}
+
+async function load(){
+  if (!ready) { setMsg("Comments aren't connected yet: paste your Apps Script URL into API_URL in index.html."); return; }
+  try {
+    const r = await fetch(API_URL, { cache: "no-store" });
+    const data = await r.json();
+    render(Array.isArray(data) ? data : []);
+  } catch (e) { setMsg("Couldn't load comments right now."); }
+}
+
+async function post(s){
+  const b = boxes[s], t = b.ta.value.trim(), name = b.name.value.trim() || "Anonymous";
+  if (!t) { b.note.textContent = "Type a comment first."; return; }
+  if (!ready) { b.note.textContent = "Comments aren't connected yet."; return; }
+  b.btn.disabled = true; b.note.textContent = "Posting…";
+  try { localStorage.setItem("cm-name", name); } catch (e) {}
+  Object.values(boxes).forEach(x => { if (!x.name.value) x.name.value = name; });
+  try {
+    const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ s, name, t }) });
+    const res = await r.json();
+    if (!res || !res.ok) throw new Error("rejected");
+    b.ta.value = ""; b.note.textContent = "Posted!";
+    await load();
+    setTimeout(() => { if (b.note.textContent === "Posted!") b.note.textContent = ""; }, 2000);
+  } catch (e) { b.note.textContent = "Couldn't post. Please try again."; }
+  b.btn.disabled = false;
+}
+
+Object.entries(boxes).forEach(([s, b]) => {
+  b.form.addEventListener("submit", e => { e.preventDefault(); post(s); });
+  b.ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); post(s); } });
+});
+load();
+setInterval(() => { if (document.visibilityState === "visible") load(); }, 30000);
+}
+</script>
+</body>
+</html>
